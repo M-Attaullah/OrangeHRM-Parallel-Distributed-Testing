@@ -1,12 +1,14 @@
-# Parallel and Distributed Test Case Execution Framework for OrangeHRM
+# 🚀 Parallel and Distributed Test Case Execution Framework for OrangeHRM
 
 A C# semester project for **Parallel and Distributed Computing (PDC)**. It executes the same functional Selenium test suite sequentially, in parallel using the Task Parallel Library (TPL), and across MPI worker processes. A local dashboard visualizes real runner events and compares measured performance.
 
-**Student:** Muhammad Attaullah (233665)
-Muhammad Waleed Qasim (233694)
-Muhammad Muqadas Ali (233671)
+## 👥 Team Members
 
-## Problem and objectives
+- **Muhammad Attaullah** (233665)
+- **Muhammad Waleed Qasim** (233694)
+- **Muhammad Muqadas Ali** (233671)
+
+## 🎯 Problem and Objectives
 
 Sequential software test execution can take considerable time as a test suite grows. This framework investigates how independent tests can be distributed among available workers while preserving correctness.
 
@@ -16,16 +18,16 @@ Sequential software test execution can take considerable time as a test suite gr
 - Implement message-passing execution using MPI.NET and MS-MPI on Windows.
 - Compare runtime, speedup, efficiency and scalability using measured results.
 
-## Application under test
+## 🖥️ Application Under Test
 
 The framework provides two distinct targets:
 
 - **Private OrangeHRM lab:** Use a local, authorized OrangeHRM installation with a suitable test account, relevant modules enabled, and a configured Leave Period and test data.
 - **Local practice fixture:** A lightweight Python test double for validating the framework and dashboard without an OrangeHRM installation. It is not OrangeHRM and its timings must not be reported as OrangeHRM measurements.
 
-The public shared OrangeHRM demo is not supported. Never commit real credentials or employee data.
+> ⚠️ **Important:** The public shared OrangeHRM demo is not supported. Never commit real credentials or employee data.
 
-### Test suite
+### 🧪 Test Suite
 
 | Module | Test IDs | Count |
 |---|---|---:|
@@ -42,7 +44,7 @@ The public shared OrangeHRM demo is not supported. Never commit real credentials
 
 The cases test page access, forms, search filters, empty-field validation, navigation and other expected functional behavior. They avoid creating, modifying or deleting employee records.
 
-## Execution architecture
+## 🏗️ Execution Architecture
 
 ```mermaid
 flowchart TD
@@ -65,11 +67,16 @@ flowchart TD
 | TPL | Static Round Robin across independent browser lanes using `Parallel.For` | Separate result slots; join after all lanes finish |
 | MPI | Static Round Robin across worker ranks using a master-worker model | Rank 0 sends test IDs and receives worker result arrays |
 
-For a zero-based test index `i` and `W` active workers, the assignment is `i % W`. MPI rank 0 coordinates and ranks 1 through W execute tests. Each worker has its own browser session, and the browser cookies are reset before each test. The runner sorts results by test ID and rejects missing or duplicated IDs.
+### 🧩 How It Works
+
+- **Task decomposition:** For a zero-based test index `i` and `W` active workers, the assignment is `i % W`.
+- **MPI coordination:** MPI rank 0 coordinates and ranks 1 through W execute tests.
+- **Browser isolation:** Each worker has its own browser session, and the browser cookies are reset before each test.
+- **Correctness verification:** The runner sorts results by test ID and rejects missing or duplicated IDs.
 
 This project implements static scheduling, not dynamic work stealing or a custom browser automation library.
 
-## Technologies
+## 🛠️ Technologies
 
 - C# and .NET 8
 - Selenium WebDriver and Selenium Support (4.55.0)
@@ -80,9 +87,9 @@ This project implements static scheduling, not dynamic work stealing or a custom
 - Google Chrome / compatible ChromeDriver
 - Stopwatch (wall-time measurement)
 
-## Getting started on Windows x64
+## ⚙️ Getting Started on Windows x64
 
-### Prerequisites
+### 📋 Prerequisites
 
 - Windows 10/11 x64
 - Google Chrome
@@ -90,7 +97,7 @@ This project implements static scheduling, not dynamic work stealing or a custom
 - Microsoft MPI runtime for MPI mode: [MS-MPI](https://learn.microsoft.com/en-us/message-passing-interface/microsoft-mpi)
 - Internet access for initial Selenium Manager driver discovery, or a locally installed compatible ChromeDriver
 
-### Option A: Run the packaged release
+### 📦 Option A: Run the Packaged Release
 
 1. Download the Windows x64 release ZIP, if provided separately, and extract **all** files.
 2. Double-click `START_VISUALIZER.cmd`.
@@ -98,9 +105,9 @@ This project implements static scheduling, not dynamic work stealing or a custom
 4. Select **Local practice fixture** for a smoke test, **Sequential only**, and 10 test cases.
 5. Click **Run live tests**. Once it works, try TPL and MPI.
 
-The packaged release includes the published .NET Windows runner. It does not require restoring NuGet packages. A matching ChromeDriver and the installed MS-MPI runtime are still required for their respective functionality.
+> ℹ️ **Note:** The packaged release includes the published .NET Windows runner. It does not require restoring NuGet packages. A matching ChromeDriver and the installed MS-MPI runtime are still required for their respective functionality.
 
-### Option B: Build from this source repository
+### 🔨 Option B: Build from Source
 
 The generated `runner-win-x64/` directory is intentionally ignored by Git; a source-only checkout must be built before using the Windows launcher.
 
@@ -110,7 +117,14 @@ Install the **.NET 8 SDK** and enable NuGet access. From the repository root in 
 dotnet publish .\src\OrangePdc.csproj -c Release -r win-x64 --self-contained true -o .\runner-win-x64
 ```
 
-Verify that the publish directory contains `OrangePdc.exe`, its runtime files, Selenium dependencies, `MPI.dll`, and `selenium-manager.exe` (the launcher checks for these). If the installed Selenium package places its manager executable in a subdirectory, copy the Windows manager executable to the publish directory root. Start `START_VISUALIZER.cmd` from the repository root.
+Verify that the publish directory contains the following files (the launcher checks for these):
+
+- `OrangePdc.exe` and its runtime files
+- Selenium dependencies
+- `MPI.dll`
+- `selenium-manager.exe`
+
+If the installed Selenium package places its manager executable in a subdirectory, copy the Windows manager executable to the publish directory root. Start `START_VISUALIZER.cmd` from the repository root.
 
 To use a matching local ChromeDriver instead of automatic driver discovery, set its path in the terminal **before** opening the launcher:
 
@@ -119,7 +133,7 @@ $env:PDC_CHROMEDRIVER = "C:\path\to\chromedriver.exe"
 .\START_VISUALIZER.cmd
 ```
 
-### Run against your own OrangeHRM instance
+### 🔐 Run Against Your Own OrangeHRM Instance
 
 Start and configure your local OrangeHRM instance first. Supply credentials through environment variables in the terminal that starts the launcher; replace the example strings with your own lab account and do not save them in source code or show them in a video.
 
@@ -129,9 +143,14 @@ $env:PDC_PASSWORD = "your-lab-password"
 .\START_VISUALIZER.cmd
 ```
 
-Choose **Private OrangeHRM lab**, enter its loopback base URL (for example, `http://127.0.0.1:8080`), select workload and execution mode, and start the tests. The dashboard only accepts loopback lab URLs.
+1. Choose **Private OrangeHRM lab**.
+2. Enter its loopback base URL (for example, `http://127.0.0.1:8080`).
+3. Select the workload and execution mode.
+4. Start the tests.
 
-## Performance evaluation
+> ℹ️ The dashboard only accepts loopback lab URLs.
+
+## 📊 Performance Evaluation
 
 Run **All three modes** with identical case selections for each comparison. Use headless execution consistently for benchmarks; keep the target, dataset, machine, browser and worker configuration unchanged between comparable runs.
 
@@ -150,15 +169,25 @@ Suggested experiment:
 | Efficiency | Speedup / active browser workers × 100% |
 | Throughput (optional, calculate separately) | Executed tests / runtime |
 
-The current stopwatch includes execution, browser setup and disposal, and scheduling/collection overhead within each timed mode. It excludes preceding runner startup, MPI initialization, and subsequent report-file writing. MPI efficiency uses active browser workers, excluding the coordinator; total launched ranks equal workers + 1.
+### ⏱️ Measurement Rules
+
+- **Included:** Execution, browser setup and disposal, and scheduling/collection overhead within each timed mode.
+- **Excluded:** Preceding runner startup, MPI initialization, and subsequent report-file writing.
+- **MPI efficiency:** Uses active browser workers, excluding the coordinator; total launched ranks equal workers + 1.
 
 The dashboard displays comparative speedup and efficiency only when all three modes complete the same selected test IDs with passing outcomes. Real performance depends on browser overhead, CPU and memory resources, network/application response times, and load imbalance. Faster parallel execution is not guaranteed.
 
-### Results
+### 📈 Results
 
-After every live run, CSV, JSON and logs are written under a new timestamped directory in `results/`. Use actual measured results and screenshots in the project report and demonstration. Do not treat incomplete runs as successful benchmarks.
+After every live run, the following files are written under a new timestamped directory in `results/`:
 
-## Repository structure
+- CSV reports
+- JSON reports
+- Execution logs
+
+> ⚠️ Use actual measured results and screenshots in the project report and demonstration. Do not treat incomplete runs as successful benchmarks.
+
+## 📁 Repository Structure
 
 ```text
 OrangeHRM_PDC/
@@ -190,7 +219,7 @@ OrangeHRM_PDC/
 
 Generated binaries belong in a separate release package; `bin/`, `obj/`, `runner-win-x64/`, local credentials and `results/` should stay out of source control.
 
-## Limitations
+## ⚠️ Limitations
 
 - A local MPI run demonstrates process-based parallelism and message passing. Multi-computer distributed execution requires additional MPI/network configuration and is not demonstrated by a local run alone.
 - Browser-based tests consume CPU and memory; more workers may not always improve runtime.
@@ -198,7 +227,7 @@ Generated binaries belong in a separate release package; `bin/`, `obj/`, `runner
 - Actual OrangeHRM results depend on its version, permissions and configuration.
 - The practice fixture is a validation aid, not a substitute for testing OrangeHRM.
 
-## Troubleshooting
+## 🛟 Troubleshooting
 
 - **Missing `msmpi.dll` or `mpiexec`:** Install the Microsoft MPI runtime and restart the launcher.
 - **ChromeDriver cannot start:** Confirm Chrome is installed and use a compatible driver through `PDC_CHROMEDRIVER`.
@@ -206,7 +235,7 @@ Generated binaries belong in a separate release package; `bin/`, `obj/`, `runner
 - **Blocked or failed tests:** Open **Live runner logs** and inspect the saved mode logs. Check the target URL, lab credentials, module permissions and application configuration.
 - **No speedup visible:** Select All three modes and ensure every selected case passes on all three execution modes.
 
-## References
+## 📚 References
 
 - [Selenium documentation](https://www.selenium.dev/documentation/)
 - [Microsoft Task Parallel Library](https://learn.microsoft.com/dotnet/standard/parallel-programming/task-parallel-library-tpl)
