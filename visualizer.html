@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>OrangeHRM PDC · Windows x64</title>
+<style>
+:root{--ink:#132941;--muted:#4b6279;--navy:#122a49;--blue:#1c5c9c;--border:#cbd9e8;--mist:#eef4fa;--white:#fff;--green:#126b4d;--red:#9e2527;--orange:#8e4f10}
+*{box-sizing:border-box}body{margin:0;background:var(--mist);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",sans-serif}button,input,select{font:inherit}
+main{width:min(1320px,100%);margin:auto;padding:22px 28px 40px}.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:#fff;border-radius:17px;padding:22px 27px}.hero h1{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.16;margin:.15em 0}.hero p{margin:3px 0;color:#e2ebf6}.eyebrow{font-size:.77rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#b9d7f2!important}.hero strong{font-size:.9rem}.chip{background:#eff5fc;color:#204e78;border-radius:30px;white-space:nowrap;padding:5px 11px;font-weight:750;font-size:.77rem;align-self:flex-start}
+.setup{background:#fff;border:1px solid var(--border);margin:15px 0;border-radius:14px;padding:14px 16px}.setup h2,.comparison h2{margin:0 0 8px;font-size:1.15rem}.setup-grid{display:grid;grid-template-columns:repeat(4,minmax(100px,1fr)) max-content;gap:10px;align-items:end}
+label{display:block;font-weight:650;font-size:.85rem}select,input[type=url]{width:100%;display:block;border:1px solid #aebfd1;border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink);margin-top:4px;min-height:39px}input[type=checkbox]{accent-color:var(--blue)}.run{background:var(--blue);border:1px solid var(--blue);border-radius:8px;color:#fff;padding:9px 17px;min-width:124px;font-weight:750;cursor:pointer}.run:not(:disabled):hover{background:#154b81}.run:disabled{cursor:not-allowed;opacity:.62}:focus-visible{outline:3px solid #d68637;outline-offset:2px}.options{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:9px}.url{min-width:min(300px,100%);flex:1}[hidden]{display:none!important}.check{flex-shrink:0}.hint{font-size:.83rem;color:var(--muted);margin:8px 0 0}.statusline{margin:12px 0;padding:9px 13px;border-radius:8px;background:#e1eef9;border:1px solid #b7d0e7;min-height:43px}.statusline.alert{background:#fff0ef;border-color:#deb2ad;color:#771f24}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.panel{border:1px solid var(--border);border-radius:13px;background:#fff;min-width:0;overflow:hidden}.panel[aria-current=true]{border-color:#4383bc;box-shadow:0 0 0 2px #c4dbee}.mode-head{background:#f3f7fc;border-bottom:1px solid var(--border);padding:11px 13px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.mode-head h2{margin:0;font-size:1rem}.mode-head p{font-size:.77rem;margin:1px 0;color:var(--muted)}.flag{border-radius:30px;padding:2px 8px;font-size:.72rem;font-weight:750;white-space:nowrap;background:#e8eef4;color:#3e566c}.flag.running{background:#dcecfb;color:#174b7b}.flag.pass{background:#dbf2e8;color:#145b43}.flag.fail{background:#fae3e3;color:#8d2527}.panelbody{padding:9px 13px 13px}.panel-metrics{font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;min-height:23px}.lane{border-top:1px solid #dce6f1;padding:7px 0}.lane h3{margin:0 0 4px;font-size:.82rem}.lane .count{font-weight:450;color:var(--muted);font-size:.75rem;margin-left:6px}.tiles{display:flex;flex-wrap:wrap;gap:4px}.tile{border:1px solid transparent;border-radius:5px;min-width:30px;padding:1px 4px;text-align:center;background:#edf3f9;color:#35516c;font-weight:750;font-size:.77rem;font-variant-numeric:tabular-nums}.tile.running{background:#dcecff;border-color:#4b8ac9;color:#164c80;outline:1px solid #dcecff}.tile.pass{background:#ddf2e8;color:#145a43}.tile.fail{background:#fbe5e3;color:#8a221e}.rank0{background:#edf5fc;border-left:3px solid #3879b4;margin:4px 0 7px;padding:5px 8px;font-size:.76rem;color:#234b70}.traffic{margin-top:3px;overflow-wrap:anywhere}.comparison{border:1px solid var(--border);border-radius:13px;background:#fff;padding:13px 16px;margin-top:12px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:.87rem}th,td{border-bottom:1px solid #d9e3ed;padding:7px 8px;white-space:nowrap}thead{background:#eef5fb}td:not(:first-child){font-variant-numeric:tabular-nums}.meter-row{display:grid;grid-template-columns:90px 1fr 80px;gap:10px;align-items:center;margin-top:4px;font-size:.84rem;font-weight:650}.track{height:11px;background:#ebf1f7;border-radius:40px;overflow:hidden}.fill{height:100%;background:#2468a7;border-radius:40px}.meter-row:nth-child(2) .fill{background:#17785d}.meter-row:nth-child(3) .fill{background:#8f520e}.comparison p{margin:6px 0;color:var(--muted);font-size:.83rem}details{margin-top:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:9px 13px}summary{font-weight:650;cursor:pointer}pre{border-radius:9px;padding:10px 13px;background:#112642;color:#edf5ff;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;font:12px/1.5 Consolas,monospace}.legend{font-size:.73rem;color:var(--muted);margin:7px 0 0}.legend span{margin-right:8px}.legend b{color:var(--ink)}
+@media(max-width:1000px){main{padding:15px}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.setup-grid{grid-template-columns:repeat(4,minmax(90px,1fr))}.run{grid-column:1/-1;justify-self:start}}@media(max-width:660px){.board{grid-template-columns:1fr}.setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:16px}.setup,.comparison{padding:11px}.meter-row{grid-template-columns:75px 1fr 62px}}
+.panel-metrics{display:block;margin-bottom:7px}.live-kpis{display:flex;gap:6px;flex-wrap:wrap;margin:3px 0 6px}.kpi{flex:1 1 69px;background:#eaf2fa;border-radius:7px;padding:5px 7px;color:#183c60}.kpi strong,.kpi small{display:block}.kpi strong{font-size:1.16rem;font-variant-numeric:tabular-nums}.kpi small{font-size:.72rem;font-weight:700}.kpi.good{background:#e3f3eb;color:#12543b}.kpi.bad{background:#faece9;color:#822923}.kpi.blocked,.tile.blocked{background:#f7ebd9;color:#7a450e}.clock{display:block;font-weight:700;color:#193c60}.tile{min-width:34px}</style>
+</head>
+<body><main>
+<header class="hero"><div><p class="eyebrow">Parallel &amp; distributed computing · Windows x64</p><h1>OrangeHRM live execution</h1><p>Watch the same C# test cases move through sequential, TPL and MPI runs.</p></div><span class="chip" id="liveChip">Connecting…</span></header>
+<form class="setup" id="controls"><h2>Run the demo</h2><div class="setup-grid">
+<label>Target<select id="target"><option value="fixture">Local practice fixture</option><option value="orangehrm">Private OrangeHRM lab</option></select></label>
+<label>Execution mode<select id="mode"><option value="all">All three modes</option><option value="seq" selected>Sequential only</option><option value="tpl">TPL only</option><option value="mpi">MPI only</option></select></label>
+<label>Test cases<select id="cases"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10" selected>10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select></label>
+<label>Browser workers<select id="workers"><option value="1">1 worker</option><option value="2" selected>2 workers</option><option value="3">3 workers</option><option value="4">4 workers</option></select></label>
+<button type="submit" class="run" id="runBtn" disabled>Run live tests</button></div>
+<div class="options"><label class="url" id="urlWrap" hidden>Local OrangeHRM base URL<input type="url" id="url" value="http://127.0.0.1:8080"></label><label class="check"><input type="checkbox" id="headed"> Show Chrome test windows</label></div>
+<p class="hint" id="targetHint">Fixture is a local practice copy, not the real OrangeHRM benchmark. The three modes run one after another; within TPL or MPI, browser workers can overlap.</p>
+</form>
+<div id="status" class="statusline" role="status" aria-live="polite">Connecting to the local runner…</div>
+<div id="board" class="board" aria-label="Live execution lanes"></div>
+<p class="legend"><span><b>•</b> Running</span><span><b>✓</b> Passed</span><span><b>×</b> Failed</span><span><b>!</b> Blocked before start</span><span>Tiles appear only after the runner emits an event. Hover a test ID for its name and duration.</span></p>
+<section class="comparison"><h2>Measured comparison</h2><div class="table-wrap"><table><thead><tr><th scope="col">Mode</th><th scope="col">Executed</th><th scope="col">Passed</th><th scope="col">Failed</th><th scope="col">Blocked</th><th scope="col">Workers</th><th scope="col">Runner wall time</th><th scope="col">Speedup</th><th scope="col">Efficiency</th></tr></thead><tbody id="compare"></tbody></table></div>
+<div id="bars"></div><p id="compareHint">Speedup appears only when all three comparable modes finish with identical passing test IDs. Browser timers above are estimates; this table uses the runner’s measured wall time.</p></section>
+<details><summary>Live runner logs</summary><pre id="log">No runner messages yet.</pre></details>
+</main>
+<script>
+'use strict';
+const e=id=>document.getElementById(id);
+const modes=['seq','tpl','mpi'];
+const titles={seq:'Sequential',tpl:'Parallel · TPL',mpi:'Distributed · MPI'};
+const notes={seq:'One browser worker',tpl:'Tasks in one process',mpi:'Coordinator and worker ranks'};
+let token='',active=null,after=0,runNo=0,models={},targetAtRun='fixture',countAtRun=10,modeAtRun='all',failure=false,lastLog=[];
+const node=(tag,txt='',cls='')=>{const x=document.createElement(tag);x.className=cls;if(txt)x.textContent=txt;return x;};
+const displayId=v=>String(v).padStart(2,'0');
+const validMode=m=>modes.includes(m);
+const finite=v=>typeof v==='number'&&Number.isFinite(v);
+const validWorker=v=>Number.isInteger(v)&&v>=1&&v<=4;
+const validId=v=>Number.isInteger(v)&&v>=1&&v<=30;
+function counts(m){
+ let pass=0,fail=0,working=0,blocked=0;
+ for(const t of m.tests.values()){if(t.status==='pass')pass++;else if(t.status==='fail')fail++;else if(t.status==='running')working++;else if(t.status==='blocked')blocked++;}
+ return{pass,fail,working,blocked};
+}
+function newModel(mode){return{mode,tests:new Map(),lanes:new Map(),traffic:[],workers:0,state:'waiting',start:0,wall:null,total:null,passed:null,root:null};}
+function reset(){
+ models=Object.fromEntries(modes.map(mode=>[mode,newModel(mode)]));
+ e('board').replaceChildren();
+ for(const mode of modes){
+  const m=models[mode],p=node('section','','panel'),h=node('header','','mode-head'),hed=node('div'),b=node('div','','panelbody');
+  hed.append(node('h2',titles[mode]),node('p',notes[mode]));h.append(hed);m.flag=node('span','','flag');h.append(m.flag);
+  m.meter=node('div','','panel-metrics');b.append(m.meter);
+  if(mode==='mpi'){m.coord=node('div','','rank0');b.append(m.coord);}
+  m.lanebox=node('div');b.append(m.lanebox);p.append(h,b);m.root=p;e('board').append(p);
+ }
+ lastLog=[];e('log').textContent='No runner messages yet.';
+ drawAll();
+}
+function ensureLane(m,w){
+ if(!validWorker(w))return null;
+ if(m.lanes.has(w))return m.lanes.get(w);
+ if(m.lanes.size===0)m.lanebox.replaceChildren();
+ const box=node('div','','lane'),label=node('h3',m.mode==='mpi'?'Rank '+w:'Worker '+w),count=node('span','','count'),tiles=node('div','','tiles');
+ label.append(count);box.append(label,tiles);let lane={box,tiles,count};
+ m.lanes.set(w,lane);for(const [,l] of [...m.lanes.entries()].sort(([a],[b])=>a-b))m.lanebox.append(l.box);return lane;
+}
+function drawMode(m){
+ const names={waiting:'Waiting',running:'Running',pass:'Complete',fail:m.wall===null?'Stopped':'Finished with failures',skip:'Not selected'};
+ m.flag.textContent=names[m.state]||m.state;m.flag.className='flag '+m.state;
+ m.root.setAttribute('aria-current',String(m.state==='running'));
+ const c=counts(m);
+ const selected=m.state!=='skip';
+ const ms=node('div','','live-kpis');
+ const statuses=[['Executed',selected?(c.pass+c.fail)+' / '+(m.total??countAtRun):'—',''],
+                 ['Passed',selected?String(c.pass):'—','good'],
+                 ['Failed',selected?String(c.fail):'—','bad']];
+ if(c.blocked)statuses.push(['Blocked',String(c.blocked),'blocked']);
+ for(const [label,value,color] of statuses){const k=node('div','','kpi '+color);k.append(node('strong',value),node('small',label));ms.append(k);}
+ const clock=m.wall===null?(m.start&&m.state==='running'?'Live ≈ '+((performance.now()-m.start)/1000).toFixed(1)+' s':'—'):m.wall.toFixed(3)+' s measured';
+ m.meter.replaceChildren(ms,node('span',clock,'clock'));
+ if(m.coord){
+  m.coord.replaceChildren(node('strong','Rank 0 · Coordinator'),node('div','Sends case IDs to ranks; receives and combines their results.'));
+  for(const item of m.traffic.slice(-4))m.coord.append(node('div',item,'traffic'));
+ }
+ for(const [w,l] of m.lanes){
+  const ts=[...m.tests.values()].filter(t=>t.worker===w).sort((a,b)=>a.id-b.id);
+  const ok=ts.filter(t=>t.status==='pass').length,no=ts.filter(t=>t.status==='fail').length,blocked=ts.filter(t=>t.status==='blocked').length;
+  l.count.textContent=ts.length?'· '+(ok+no)+' executed · '+ok+' pass · '+no+' fail'+(blocked?' · '+blocked+' blocked':''):'· waiting';
+  l.tiles.replaceChildren();
+  for(const t of ts){
+   const mark=t.status==='running'?'•':t.status==='pass'?'✓':t.status==='blocked'?'!':'×';
+   const tile=node('span',displayId(t.id)+' '+mark,'tile '+t.status);
+   tile.title='Test '+displayId(t.id)+(t.name?': '+t.name:'')+(finite(t.ms)?' ('+t.ms+' ms)':'')+' — '+t.status;
+   tile.setAttribute('aria-label',tile.title);l.tiles.append(tile);
+  }
+ }
+ if(m.lanes.size===0)m.lanebox.textContent=m.state==='skip'?'Not part of this run.':'No worker events yet.';
+}
+function drawCompare(){
+ const qualified=modes.every(k=>{
+  const m=models[k];return m.state==='pass'&&finite(m.wall)&&m.wall>0&&m.tests.size===countAtRun&&m.passed===countAtRun&&m.total===countAtRun&&[...m.tests.values()].every(t=>t.status==='pass');
+ });
+ let same=false;
+ if(qualified){
+  const signatures=modes.map(k=>[...models[k].tests.keys()].sort((a,b)=>a-b).join(','));
+  same=new Set(signatures).size===1 && signatures[0]===Array.from({length:countAtRun},(_,i)=>i+1).join(',');
+ }
+ const tbody=e('compare'),bars=e('bars');tbody.replaceChildren();bars.replaceChildren();
+ const baseline=same?models.seq.wall:0;
+ const max=same?Math.max(...modes.map(k=>models[k].wall)):0;
+ for(const k of modes){
+  const m=models[k],t=node('tr'),w=m.workers||m.lanes.size;
+  const c=counts(m);t.append(node('th',titles[k]));
+  const hasResults=m.tests.size>0||m.wall!==null;
+  for(const v of [hasResults?(c.pass+c.fail)+' / '+(m.total??countAtRun):'—',hasResults?String(c.pass):'—',hasResults?String(c.fail):'—',hasResults?String(c.blocked):'—',w?String(w):'—',m.wall!==null?m.wall.toFixed(3)+' s':'—',same?(baseline/m.wall).toFixed(2)+'×':'—',same&&w?((baseline/m.wall/w)*100).toFixed(1)+'%':'—'])t.append(node('td',v));
+  tbody.append(t);
+  if(same){
+   const line=node('div','','meter-row'),track=node('div','','track'),fill=node('div','','fill');fill.style.width=((m.wall/max)*100).toFixed(2)+'%';
+   track.setAttribute('aria-hidden','true');track.append(fill);line.append(node('span',k.toUpperCase()),track,node('span',m.wall.toFixed(3)+' s'));bars.append(line);
+  }
+ }
+ e('compareHint').textContent=same
+  ?'Same IDs and passing outcomes in all three modes. Speedup = sequential seconds ÷ mode seconds. Efficiency divides speedup by active browser workers; the MPI coordinator is excluded.'
+  :'Speedup appears only when all three comparable modes finish with identical passing test IDs. This table uses runner wall time, not the browser clock.';
+}
+function drawAll(){for(const m of Object.values(models))drawMode(m);drawCompare();}
+function message(txt,bad=false){e('status').textContent=txt;e('status').classList.toggle('alert',bad);}
+function log(txt){
+ if(!txt)return;
+ lastLog.push(String(txt));if(lastLog.length>180)lastLog.shift();
+ const v=e('log'),near=v.scrollTop+v.clientHeight>=v.scrollHeight-35;v.textContent=lastLog.join('\n');if(near)v.scrollTop=v.scrollHeight;
+}
+function handle(x){
+ if(!x||typeof x.type!=='string')return;
+ const m=validMode(x.mode)?models[x.mode]:null;
+ if(x.type==='log'){log(x.message);if(/^(First setup:|Building the C# runner|Using the included|Using existing)/.test(x.message))message(x.message);return;}
+ if(x.type==='error'){failure=true;message(x.message||'The local runner stopped. See logs.',true);e('log').parentElement.open=true;log(x.message);if(m&&m.state==='running')m.state='fail';return;}
+ if(x.type==='run_done'){
+  if(x.ok===false)failure=true;
+  if(failure){
+   e('log').parentElement.open=true;
+   const blocked=Object.values(models).some(model=>counts(model).blocked>0);
+   message(blocked?'Chrome could not start. Check Chrome and ChromeDriver access, then see Live runner logs for the browser setup error.':x.message||'Run stopped. Check Live runner logs.',true);
+   for(const model of Object.values(models))if(['waiting','running'].includes(model.state))model.state='fail';
+  }
+  else{message(x.message||'Run completed. Show the lanes first, then compare measured wall times.');}
+  return;
+ }
+ if(!m)return;
+ if(x.type==='mode_start'){
+  m.state='running';m.start=performance.now();
+  if(validWorker(x.workers))m.workers=x.workers;
+  if(x.cases&&validId(x.cases))m.total=x.cases;
+  if(m.workers)for(let i=1;i<=m.workers;i++)ensureLane(m,i);
+  message(titles[x.mode]+' started'+(m.workers?' with '+m.workers+' browser worker(s).':'.')+' ChromeDriver setup can take a minute on first use.');
+  return;
+ }
+ if(x.type==='dispatch'||x.type==='collect'){
+  if(validWorker(x.worker)){
+   ensureLane(m,x.worker);
+   const ids=Array.isArray(x.ids)?x.ids.filter(validId).map(displayId).join(', '):'';
+   m.traffic.push((x.type==='dispatch'?'Rank 0 → rank '+x.worker:'Rank '+x.worker+' → rank 0')+(ids?' · '+ids:x.type==='collect'?' · results received':' · assignments sent'));
+   if(m.traffic.length>30)m.traffic.shift();
+  }
+  return;
+ }
+ if((x.type==='case_start'||x.type==='case_end')&&validId(x.caseId)&&validWorker(x.worker)){
+  ensureLane(m,x.worker);
+  if(m.state==='waiting')m.state='running';
+  if(!m.start)m.start=performance.now();
+  const prev=m.tests.get(x.caseId);
+  if(x.type==='case_start'&&prev&&prev.status!=='running')return;
+  const status=x.type==='case_start'?'running':x.passed===true?'pass':prev?'fail':'blocked';
+  m.tests.set(x.caseId,{id:x.caseId,worker:x.worker,status,ms:x.ms,name:typeof x.name==='string'?x.name:(prev?prev.name:'')});
+  return;
+ }
+ if(x.type==='mode_done'){
+  const c=counts(m),r=x.counts||{};
+  m.total=Number.isInteger(r.total)?r.total:(m.total||m.tests.size);
+  m.passed=Number.isInteger(r.passed)?r.passed:c.pass;
+  m.wall=finite(x.seconds)&&x.seconds>0?x.seconds:null;
+  if(validWorker(x.workers))m.workers=x.workers;
+  m.state=(x.ok!==false&&m.total>0&&m.passed===m.total)?'pass':'fail';if(m.state==='fail')failure=true;
+ }
+}
+function setBusy(b){
+ e('runBtn').disabled=b||!token;
+ for(const id of ['target','mode','workers','cases','headed','url'])e(id).disabled=b;
+ e('runBtn').textContent=b?'Running…':'Run live tests';
+ if(!b)syncWorkers();
+}
+async function jsonFetch(url,options){
+ const r=await fetch(url,{cache:'no-store',...options});
+ let d;try{d=await r.json();}catch(_){throw Error('The local runner did not return a response.');}
+ if(!r.ok)throw Error(d.error||d.message||'The local runner rejected the request ('+r.status+').');
+ return d;
+}
+function poll(no){
+ if(no!==runNo||!active)return;
+ jsonFetch('/api/events?id='+encodeURIComponent(active)+'&after='+after)
+ .then(data=>{
+  if(no!==runNo)return;
+  if(!Array.isArray(data.events)||!Number.isInteger(data.next)||data.next<after)throw Error('Unexpected live event response.');
+  for(const x of data.events)handle(x);after=data.next;drawAll();
+  if(data.done){active=null;setBusy(false);e('liveChip').textContent='Runner ready · Windows x64';
+   for(const m of Object.values(models))if(m.state==='running')m.state='fail';
+   drawAll();
+  }else setTimeout(()=>poll(no),200);
+ }).catch(err=>{
+  if(no!==runNo||!active)return;
+  message((err.message||'Connection interrupted')+' Retrying the live connection…',true);
+  setTimeout(()=>poll(no),1000);
+ });
+}
+async function config(){
+ try{const d=await jsonFetch('/api/config');if(typeof d.token!=='string'||!d.token)throw Error('Run authorization missing.');
+ token=d.token;e('liveChip').textContent='Runner ready · Windows x64';message('Ready. Start with Sequential only and 10 cases. The first run may download ChromeDriver.');setBusy(false);}
+ catch(err){e('liveChip').textContent='Runner offline';message((err.message||'Cannot connect.')+' Start the local live-demo launcher; opening the HTML file by itself cannot launch C# tests.',true);}
+}
+e('target').addEventListener('change',()=>{
+ const isLab=e('target').value==='orangehrm';e('urlWrap').hidden=!isLab;
+ e('url').required=isLab;
+ e('targetHint').textContent=isLab
+ ?'Use your authorized local OrangeHRM URL. Set its test-account login in PowerShell before starting the live launcher. Credentials are not entered in this page.'
+ :'Fixture is a local practice copy, not the real OrangeHRM benchmark. The three modes run one after another; within TPL or MPI, browser workers can overlap.';
+});
+let previousMode='seq',lastWorkers='2';
+function syncWorkers(){
+ const sequential=e('mode').value==='seq';
+ if(sequential&&previousMode!=='seq')lastWorkers=e('workers').value;
+ if(sequential)e('workers').value='1';
+ else if(previousMode==='seq')e('workers').value=lastWorkers;
+ const max=Math.min(4,Number(e('cases').value));
+ if(Number(e('workers').value)>max)e('workers').value=String(max);
+ for(const o of e('workers').options)o.disabled=Number(o.value)>max;
+ e('workers').disabled=sequential;
+ previousMode=e('mode').value;
+}
+for(const id of ['mode','cases'])e(id).addEventListener('change',syncWorkers);
+e('controls').addEventListener('submit' ,async ev=>{
+ ev.preventDefault();if(active||!token)return;
+ const target=e('target').value,mode=e('mode').value,cases=Number(e('cases').value),workers=Number(e('workers').value),url=e('url').value.trim();
+ if(!['fixture','orangehrm'].includes(target)||!['all',...modes].includes(mode)||!validId(cases)||!validWorker(workers)||workers>cases)return;
+ const no=++runNo;targetAtRun=target;countAtRun=cases;modeAtRun=mode;failure=false;after=0;reset();
+ if(modeAtRun!=='all')for(const k of modes)if(k!==modeAtRun)models[k].state='skip';
+ drawAll();setBusy(true);e('liveChip').textContent='Live run active';
+ e('log').parentElement.open=false;message((targetAtRun==='fixture'?'Practice fixture':'Private OrangeHRM')+' selected. Preparing the C# runner…');
+ try{
+  const res=await jsonFetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json','X-PDC-Token':token},body:JSON.stringify({target,mode,cases,workers,headed:e('headed').checked,url:target==='orangehrm'?url:''})});
+  if(typeof res.id!=='string'||!res.id)throw Error('The local runner did not return a run ID.');
+  active=res.id;poll(no);
+ }catch(err){active=null;setBusy(false);e('liveChip').textContent='Runner ready · Windows x64';message(err.message||'Could not start the run.',true);}
+});
+syncWorkers();reset();
+if(location.protocol==='file:'){e('liveChip').textContent='Use the launcher';message('To run real C# tests, double-click START_VISUALIZER.cmd in this folder, then use the page it opens.',true);}else config();
+setInterval(()=>{
+ for(const m of Object.values(models))if(m.state==='running'&&m.wall===null&&m.start){
+  const clock=m.meter.lastChild;if(clock)clock.textContent='Live ≈ '+((performance.now()-m.start)/1000).toFixed(1)+' s';
+ }
+},250);
+</script></body></html>
